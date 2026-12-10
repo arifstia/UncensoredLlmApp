@@ -1,5 +1,5 @@
-# Llama.kt / llama.cpp native libs
--keep class com.github.litl.llama.** { *; }
+# Llama Bro / llama.cpp native libs
+-keep class com.suhel.llamabro.** { *; }
 -keep class org.ggml.** { *; }
 
 # OkHttp / Okio

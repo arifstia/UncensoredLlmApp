@@ -11,7 +11,7 @@ android {
 
     defaultConfig {
         applicationId = "com.example.uncensoredllm"
-        minSdk = 28
+        minSdk = 29
         targetSdk = 34
         versionCode = 1
         versionName = "1.0.0"
@@ -19,7 +19,6 @@ android {
         vectorDrawables {
             useSupportLibrary = true
         }
-        // Required for llama.kt native libs
         ndk {
             abiFilters += listOf("arm64-v8a")
         }
@@ -36,24 +35,18 @@ android {
     }
 
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_1_8
-        targetCompatibility = JavaVersion.VERSION_1_8
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
     }
 
     kotlinOptions {
-        jvmTarget = "1.8"
+        jvmTarget = "17"
     }
 
-    composeOptions {
-        kotlinCompilerExtensionVersion = libs.versions.composeCompiler.get()
-    }
-
-    packagingOptions {
+    packaging {
         jniLibs {
             useLegacyPackaging = true
         }
-        // llama.kt ships native libs; avoid compression
-        doNotStrip = listOf("**/libllama.so", "**/libggml.so", "**/libggml-vulkan.so", "**/libggml-base.so", "**/libggml-cpu.so")
     }
 
     buildFeatures {
@@ -66,16 +59,21 @@ dependencies {
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.activity.compose)
     implementation(platform(libs.androidx.compose.bom))
+    implementation(libs.androidx.ui)
+    implementation(libs.androidx.ui.tooling.preview)
     implementation(libs.androidx.material3)
     implementation(libs.androidx.material3.window.size.class)
+    implementation(libs.androidx.material.icons.extended)
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.okhttp)
     implementation(libs.logging.interceptor)
-    implementation(libs.coil.compose)
-    implementation(libs.llama.kt)
     implementation(libs.androidx.work.runtime.ktx)
 
-    // Debug
-    debugImplementation("androidx.fragment:fragment-testing:1.6.2")
+    // Llama Bro (llama.cpp in-process, Maven Central)
+    implementation(platform(libs.llama.bro.bom))
+    implementation(libs.llama.bro.core)
+    implementation(libs.llama.bro.hub)
+
+    debugImplementation(libs.androidx.ui.tooling)
 }

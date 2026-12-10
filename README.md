@@ -1,6 +1,6 @@
 # Uncensored LLM Android App
 
-Local LLM inference app for Android (Samsung S23 Ultra optimized) using **llama.cpp** via **llama.kt**.
+Local LLM inference app for Android (Samsung S23 Ultra optimized) using **llama.cpp** via **Llama Bro** (llama-server core in-process).
 
 ## Features
 
@@ -24,7 +24,7 @@ Local LLM inference app for Android (Samsung S23 Ultra optimized) using **llama.
 
 ```bash
 # 1. Open in Android Studio (Ladybug | 2024.2.1+)
-# 2. Let Gradle sync (downloads llama.kt from JitPack)
+# 2. Let Gradle sync (downloads Llama Bro from Maven Central)
 # 3. Connect S23 Ultra via USB (USB Debugging on)
 # 4. Run ▶
 ```
@@ -62,7 +62,7 @@ adb install app/build/outputs/apk/debug/app-debug.apk
 
 ## Technical Details
 
-- **Engine:** `llama.kt` (Kotlin bindings for `llama.cpp` b4000+)
+- **Engine:** `Llama Bro` (llama.cpp / llama-server core, in-process)
 - **Backend:** Vulkan (`GGML_VULKAN=ON`) → Adreno 740 GPU
 - **Quantization:** GGUF Q4_K_M (best quality/size/speed balance)
 - **Context:** 8192 tokens default (adjustable in `LlmEngine.kt`)
@@ -95,7 +95,7 @@ mirostatEta = 0.1f,
 ## License
 
 - **App code:** MIT
-- **llama.cpp / llama.kt:** MIT
+- **llama.cpp / Llama Bro:** MIT / Apache-2.0
 - **Models:** Respect each model's license (Llama 3 Community, Apache 2.0, MIT, etc.)
 - **No warranty.** Personal use only.
 
