@@ -1,0 +1,31 @@
+# Gradle
+.gradle
+build/
+*/build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# Local configuration
+local.properties
+*.iml
+.idea/
+*.iws
+*.ipr
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Android
+*.apk
+*.ap_
+*.aab
+output/
+captures/
+
+# Model files (large, not for git)
+app/src/main/assets/*.gguf
+app/src/main/assets/*.bin
+**/models/
+
+# Kotlin
+*.kt.metadata
