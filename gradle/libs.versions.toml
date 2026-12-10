@@ -28,9 +28,7 @@ kotlinx-coroutines-android = { group = "org.jetbrains.kotlinx", name = "kotlinx-
 kotlinx-serialization-json = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-json", version.ref = "serialization" }
 okhttp = { group = "com.squareup.okhttp3", name = "okhttp", version.ref = "okhttp" }
 logging-interceptor = { group = "com.squareup.okhttp3", name = "logging-interceptor", version.ref = "loggingInterceptor" }
-llama-bro-bom = { module = "io.github.whyisitworking:llamabro-bom", version.ref = "llamaBro" }
-llama-bro-core = { module = "io.github.whyisitworking:llamabro" }
-llama-bro-hub = { module = "io.github.whyisitworking:llamabro-hub" }
+# llama-bro deps now declared inline in build.gradle.kts
 androidx-work-runtime-ktx = { group = "androidx.work", name = "work-runtime-ktx", version.ref = "workManager" }
 
 [plugins]
