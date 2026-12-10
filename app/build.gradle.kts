@@ -70,10 +70,9 @@ dependencies {
     implementation(libs.logging.interceptor)
     implementation(libs.androidx.work.runtime.ktx)
 
-    // Llama Bro (llama.cpp in-process, Maven Central)
-    implementation(platform(libs.llama.bro.bom))
-    implementation(libs.llama.bro.core)
-    implementation(libs.llama.bro.hub)
+    // Llama Bro (llama.cpp in-process, Maven Central) - no BOM
+    implementation("io.github.whyisitworking:llamabro:2.3.0-alpha")
+    implementation("io.github.whyisitworking:llamabro-hub:2.3.0-alpha")
 
     debugImplementation(libs.androidx.ui.tooling)
 }
