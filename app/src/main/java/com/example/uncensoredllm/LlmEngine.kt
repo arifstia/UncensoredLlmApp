@@ -40,7 +40,7 @@ class LlmEngine(private val llama: LlamaBro) {
             val loaded = llama.loadModel(ModelSource.file(modelFilePath))
             model = loaded
             currentModel = modelInfo
-            conversation = newConversation(currentSystemPrompt)
+            conversation = loaded.conversation(system = currentSystemPrompt)
             Log.i(TAG, "Loaded model: ${modelInfo.name}")
             true
         } catch (e: Exception) {
@@ -56,10 +56,8 @@ class LlmEngine(private val llama: LlamaBro) {
 
     fun updateSystemPrompt(prompt: String) {
         currentSystemPrompt = prompt
-        // Recreate conversation with new system prompt, keep no history (simple & safe)
-        if (model != null) {
-            conversation = newConversation(prompt)
-        }
+        val m = model ?: return
+        conversation = m.conversation(system = prompt)
     }
 
     fun updateSampling(params: SamplingParams) {
@@ -67,30 +65,12 @@ class LlmEngine(private val llama: LlamaBro) {
     }
 
     fun resetConversation() {
-        if (model != null) {
-            conversation = newConversation(currentSystemPrompt)
-        }
+        val m = model ?: return
+        conversation = m.conversation(system = currentSystemPrompt)
     }
 
-    private fun newConversation(systemPrompt: String): Conversation? {
-        val m = model ?: return null
-        return m.conversation(system = systemPrompt) {
-            defaults {
-                sampling {
-                    temperature = currentSampling.temperature
-                }
-            }
-        }
-    }
-
-    /**
-     * Send a user message and return a Flow of text deltas (content tokens).
-     * Collecting the flow drives generation.
-     */
     fun sendMessage(text: String): Flow<String> {
         val chat = conversation ?: throw IllegalStateException("Model not loaded")
-        // Recreate conversation if sampling changed significantly? We set defaults at creation.
-        // For simplicity, apply per-send sampling.
         val events = chat.send(text) {
             sampling {
                 temperature = currentSampling.temperature
@@ -99,11 +79,6 @@ class LlmEngine(private val llama: LlamaBro) {
         return events.mapNotNull { event ->
             when (event) {
                 is ChatEvent.ContentDelta -> event.delta
-                is ChatEvent.ReasoningDelta -> null // hide reasoning by default
-                is ChatEvent.ToolCallReceived -> null
-                is ChatEvent.ToolResult -> null
-                is ChatEvent.PromptProgress -> null
-                is ChatEvent.Done -> null
                 else -> null
             }
         }
