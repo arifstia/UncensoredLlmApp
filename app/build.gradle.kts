@@ -71,9 +71,9 @@ dependencies {
     implementation(libs.androidx.work.runtime.ktx)
 
     // Llama Bro (llama.cpp in-process, Maven Central)
-    implementation(platform("io.github.whyisitworking:llamabro-bom:2.3.0-alpha"))
-    implementation("io.github.whyisitworking:llamabro")
-    implementation("io.github.whyisitworking:llamabro-hub")
+    implementation(platform(libs.llama.bro.bom))
+    implementation(libs.llama.bro.core)
+    implementation(libs.llama.bro.hub)
 
     debugImplementation(libs.androidx.ui.tooling)
 }
