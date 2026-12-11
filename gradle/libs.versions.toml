@@ -10,7 +10,7 @@ coroutines = "1.8.1"
 serialization = "1.7.3"
 okhttp = "4.12.0"
 loggingInterceptor = "4.12.0"
-llamaBro = "2.3.0-alpha"
+llamaBro = "2.2.1-alpha"
 workManager = "2.9.1"
 
 [libraries]
